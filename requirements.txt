@@ -1,0 +1,13 @@
+pytest
+requests
+faker
+pydantic
+sqlalchemy
+psycopg2-binary
+python-dotenv
+allure-pytest
+pytest-check
+fastapi
+pytz
+pytest-mock
+pytest-rerunfailures
