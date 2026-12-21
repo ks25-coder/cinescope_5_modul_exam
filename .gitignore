@@ -1,0 +1,17 @@
+.idea/
+.vscode/
+.venv/
+.DS_Store
+/venv/
+__pycache__/
+*.db
+*.xlsx
+*.log
+*.csv
+*.env
+.env
+config/credentials.py
+.pytest_cache/
+allure-results/
+allure-report/
+*.py[cod]
