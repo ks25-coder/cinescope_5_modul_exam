@@ -1,5 +1,4 @@
-# db_models/movies.py
-from sqlalchemy import Column, String, Float, Text, Boolean, DateTime
+from sqlalchemy import Column, String, Float, Text, Boolean, DateTime, Integer
 from typing import Dict, Any
 
 from db_models.base import Base
@@ -10,15 +9,15 @@ class MovieDBModel(Base):
 
     __tablename__ = 'movies'
 
-    id = Column(String, primary_key=True)
+    id = Column(Integer, primary_key=True, autoincrement=True)
     name = Column(String)
-    price = Column(Float)
+    price = Column(Integer)
     description = Column(Text)
     image_url = Column(String)
     location = Column(String)
     published = Column(Boolean)
     rating = Column(Float)
-    genre_id = Column(String)
+    genre_id = Column(Integer)
     created_at = Column(DateTime)
 
     def to_dict(self) -> Dict[str, Any]:

@@ -1,5 +1,6 @@
 from custom_requester.custom_requester import CustomRequester
 from resources.base_urls import API_BASE_URL
+from models.base_models import MoviesPage, MovieDetails, Movie
 
 MOVIES = "/movies"
 
@@ -12,6 +13,7 @@ class MoviesApi(CustomRequester):
             method="GET",
             endpoint=MOVIES,
             expected_status=expected_status,
+            response_model=MoviesPage,
             **kwargs
         )
 
@@ -21,6 +23,7 @@ class MoviesApi(CustomRequester):
             endpoint=MOVIES,
             expected_status=expected_status,
             data=data,
+            response_model=Movie,
             **kwargs
         )
 
@@ -29,6 +32,7 @@ class MoviesApi(CustomRequester):
             method="GET",
             endpoint=f'{MOVIES}/{movie_id}',
             expected_status=expected_status,
+            response_model=MovieDetails,
             **kwargs
         )
 
@@ -46,5 +50,6 @@ class MoviesApi(CustomRequester):
             endpoint=f'{MOVIES}/{movie_id}',
             expected_status=expected_status,
             data=data,
+            response_model=Movie,
             **kwargs
         )

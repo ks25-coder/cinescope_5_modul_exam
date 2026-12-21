@@ -70,6 +70,17 @@ class Genre(BaseModel):
     name: str
 
 
+class ReviewUser(BaseModel):
+    fullName: str
+
+
+class MovieReviewResponse(BaseModel):
+    userId: str
+    rating: float
+    text: str
+    createdAt: datetime
+    user: ReviewUser
+
 class Movie(BaseModel):
     """Модель фильма в ответе GET /movies"""
 
@@ -85,10 +96,28 @@ class Movie(BaseModel):
     createdAt: datetime
     genre: Genre
 
+
+class MovieDetails(BaseModel):
+    """Модель ответа GET /movies/{id}"""
+
+    id: int
+    name: str
+    description: str
+    genreId: int
+    imageUrl: str
+    price: float
+    rating: float
+    location: str
+    published: bool
+    createdAt: datetime
+    genre: Genre
+    reviews: list[MovieReviewResponse]
+
+
 class CreateMovie(BaseModel):
     """Модель данных для создания фильма"""
     name: str
-    imageUrl: str
+    imageUrl: Optional[str] = None
     price: float
     description: str
     location: str
@@ -97,13 +126,13 @@ class CreateMovie(BaseModel):
 
 class UpdateMovie(BaseModel):
     """Модель данных для обновления фильма"""
-    name: str
-    description: str
-    price: float
-    location: str
-    imageUrl: str
-    published: bool
-    genreId: int
+    name: Optional[str] = None
+    description: Optional[str] = None
+    price: Optional[float] = None
+    location: Optional[str] = None
+    imageUrl: Optional[str] = None
+    published: Optional[bool] = None
+    genreId: Optional[int] = None
 
 class MoviesPage(BaseModel):
     """Модель ответа GET /movies"""

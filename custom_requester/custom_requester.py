@@ -16,7 +16,8 @@ class CustomRequester:
         self.session.headers.update(self.base_headers)
         self.logger = logging.getLogger(__name__)
 
-    def send_request(self, method, endpoint, data=None, params=None, expected_status=200, need_logging=True, **kwargs):
+    def send_request(self, method, endpoint, data=None, params=None,
+                     expected_status=200, need_logging=True, response_model=None, **kwargs):
         url = f"{self.base_url}{endpoint}"
         if isinstance(data, BaseModel):
             data = json.loads(data.model_dump_json(exclude_unset=True))
@@ -30,6 +31,9 @@ class CustomRequester:
             raise ValueError(
                 f"Unexpected status code: {response.status_code}. Expected: {expected_status}"
             )
+
+        if response_model and response.ok:
+            response_model.model_validate(response.json())
 
         return response
 

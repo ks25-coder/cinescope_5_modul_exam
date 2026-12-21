@@ -10,10 +10,7 @@ from models.base_models import MoviesPage, UpdateMovie, CreateMovieWithoutName
 @allure.title("Получение списка фильмов")
 def test_get_movies(api_manager):
     with allure.step("Отправляем запрос на получение списка фильмов"):
-        response = api_manager.movies_api.get_movies()
-
-    with allure.step("Проверяем соответствие ответа модели MoviesPage"):
-        MoviesPage.model_validate(response.json())
+        api_manager.movies_api.get_movies()
 
 
 @pytest.mark.slow
@@ -106,7 +103,6 @@ def test_update_movie(super_admin, created_movie, db_helper):
 
     with allure.step("Обновляем фильм через API"):
         super_admin.api.movies_api.update_movie(movie_id, update_data.model_dump())
-
     with allure.step("Проверяем обновление фильма через API"):
         get_response = super_admin.api.movies_api.get_movie(movie_id)
         assert get_response.json()["name"] == update_data.name

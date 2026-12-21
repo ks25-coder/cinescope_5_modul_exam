@@ -11,3 +11,4 @@ fastapi
 pytz
 pytest-mock
 pytest-rerunfailures
+allure-python-commons
